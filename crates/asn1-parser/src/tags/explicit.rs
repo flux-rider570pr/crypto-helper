@@ -18,7 +18,7 @@ pub type OwnedExplicitTag = ExplicitTag<'static>;
 impl<'data> ExplicitTag<'data> {
     pub fn new(tag: u8, inner: Asn1<'data>) -> Self {
         Self {
-            tag: tag & 0x1F | 0xA0,
+            tag: tag & 0x1f | 0xa0,
             inner,
         }
     }
@@ -46,7 +46,7 @@ impl<'data> Asn1Decoder<'data> for ExplicitTag<'data> {
     fn compare_tags(tag: &Tag) -> bool {
         let raw_tag = tag.0;
 
-        raw_tag & 0xC0 == 0x80 && raw_tag & 0x20 == 0x20
+        raw_tag & 0xc0 == 0x80 && raw_tag & 0x20 == 0x20
     }
 
     fn decode(reader: &mut Reader<'data>) -> Asn1Result<Self> {
